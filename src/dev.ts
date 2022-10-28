@@ -9,15 +9,20 @@ const automizer = new Automizer({
 
 const run = async () => {
   const pres = automizer
-    .loadRoot(`bug/RootTemplate.pptx`)
-    .load(`bug/Slides.pptx`, 'slides')
-    .load(`bug/Library - Icons.pptx`, 'image');
+    .loadRoot(`RootTemplate.pptx`)
+    .load(`SlideWithCharts.pptx`, 'charts')
+    .load(`SlideWithImages.pptx`, 'images');
 
   const result = await pres
-    .addSlide('slides', 6, (slide) => {
-      slide.addElement('image', 1, 'Tschechien');
+    .addSlide('charts', 2, (slide) => {
+      slide.removeElement('ColumnChart');
     })
-    .write(`add-image-bug.test.pptx`);
+    .addSlide('images', 2, (slide) => {
+      slide.removeElement('imageJPG');
+      slide.removeElement('Textfeld 5');
+      slide.addElement('images', 2, 'imageJPG');
+    })
+    .write(`remove-element.test.pptx`);
 };
 
 run().catch((error) => {
