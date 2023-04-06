@@ -28,7 +28,8 @@ test('create presentation, add and modify an existing table by creation id.', as
       slide.modifyElement('{EFC74B4C-D832-409B-9CF4-73C1EFF132D8}', [
         modify.setTableData(data1),
       ]);
-
+    })
+    .addSlide('tables', 1950777067, (slide) => {
       slide.addElement(
         'tables',
         1950777067,
@@ -36,7 +37,7 @@ test('create presentation, add and modify an existing table by creation id.', as
         [modify.setTableData(data1)],
       );
     })
-    .write(`modify-existing-table.test.pptx`);
+    .write(`modify-by-creation-id.test.pptx`);
 
   // expect(result.tables).toBe(2); // tbd
 });
