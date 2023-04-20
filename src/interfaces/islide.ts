@@ -1,13 +1,10 @@
 import { RootPresTemplate } from './root-pres-template';
-import {
-  SlideModificationCallback,
-  SourceSlideIdentifier,
-} from '../types/types';
+import { SlideModificationCallback, SourceIdentifier } from '../types/types';
 import IArchive from './iarchive';
 
 export interface ISlide {
   sourceArchive: IArchive;
-  sourceNumber: SourceSlideIdentifier;
+  sourceNumber: SourceIdentifier;
   modifications: SlideModificationCallback[];
 
   modify(callback: SlideModificationCallback): void;
