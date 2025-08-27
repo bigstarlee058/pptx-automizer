@@ -18,6 +18,22 @@ const run = async () => {
 
   const pres = automizer.loadRoot(`RootTemplate.pptx`).load(`TextReplace.pptx`);
 
+  const html =
+    '<p><span style="font-size: 24px;">Testing layouts and exporting them.</span></p>\n' +
+    '<ul>\n' +
+    '<li>level 1 - 1</li>\n' +
+    '<li>level 1 - 2</li>\n' +
+    '<ul>\n' +
+    '<li>level 1-2-1 <em>italics</em></li>\n' +
+    '</ul>\n' +
+    '<li>level 1 - 3</li>\n' +
+    '<ul>\n' +
+    '<li>level 1 - 3 - 1</li>\n' +
+    '</ul>\n' +
+    '</ul>\n' +
+    '<p>Testing testing testing</p>\n' +
+    '<p><strong>bold text</strong></p>\n';
+
   await pres
     .addSlide('TextReplace.pptx', 1, (slide) => {
       slide.modifyElement('setText', modify.setMultiText([
@@ -25,8 +41,8 @@ const run = async () => {
           paragraph: {
             bullet: true,
             level: 1,
-            marginLeft: -187325,
-            indent: 541338,
+            marginLeft: 541338,
+            indent: -187325,
             alignment: 'left'
           },
           textRuns: [
