@@ -1,6 +1,10 @@
-import Automizer, { modify, XmlHelper } from './index';
+import Automizer, {
+  ISlide,
+  ModifyShapeHelper,
+  ModifyTextHelper,
+  XmlHelper,
+} from './index';
 import { vd } from './helper/general-helper';
-import * as fs from 'fs';
 
 const run = async () => {
   const outputDir = `${__dirname}/../__tests__/pptx-output`;
@@ -9,17 +13,37 @@ const run = async () => {
   const automizer = new Automizer({
     templateDir,
     outputDir,
-    verbosity: 2,
+    verbosity: 0,
+    autoImportSlideMasters: false,
     removeExistingSlides: true,
+    cleanupPlaceholders: false,
   });
 
-  const pres = automizer.loadRoot(`RootTemplate.pptx`).load(`SlideWithDiagram.pptx`);
+  const pres = automizer
+    .loadRoot(`RootTemplate.pptx`)
+    .load(`SlidesWithAdditionalMaster.pptx`)
+    .load(`EmptySlidePlaceholders.pptx`)
+    .addMaster(`SlidesWithAdditionalMaster.pptx`, 2);
 
-  pres.addSlide("SlideWithDiagram.pptx", 1, async (slide) => {
+  pres.addSlide('EmptySlidePlaceholders.pptx', 2, async (slide) => {
+    slide.mergeIntoSlideLayout('Titel und Inhalt');
 
-  })
+    slide.addElement(
+      'EmptySlidePlaceholders.pptx',
+      2,
+      '@TitleNoPlaceholder',
+      ModifyTextHelper.setText('Test orig add'),
+    );
 
-  await pres.write(`add-diagram.test.pptx`);
+    slide.modifyElement('@TitleNoPlaceholder', [
+      ModifyShapeHelper.roundedCorners(1400),
+    ]);
+    slide.modifyElement('@TitleNoPlaceholder', [
+      ModifyTextHelper.setText('Test 1235'),
+    ]);
+  });
+
+  await pres.write(`mergeIntoSlideLayout.test.pptx`);
 };
 
 run().catch((error) => {
